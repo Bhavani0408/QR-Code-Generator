@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+
+    <!-- Left side: input and settings -->
+    <section class="card">
+      <h1>QR Code Generator</h1>
+      <div class="tabs" id="tabs"></div>
+      <div id="fields"></div>
+
+      <div class="row head">
+        <div>
+          <h2>Customize QR Code</h2>
+          <p class="hint">Personalize your QR code appearance</p>
+        </div>
+        <button class="soft" id="themeBtn">Show Themes</button>
+      </div>
+      <div class="themes" id="themes" hidden></div>
+
+      <div class="box grid">
+        <div>
+          <h3>QR Code Color</h3>
+          <div class="color">
+            <input type="color" id="fg" value="#000000">
+            <input type="text" id="fgText" value="#000000">
+          </div>
+          <p class="hint">The color of the QR code pattern</p>
+        </div>
+        <div>
+          <h3>Background Color</h3>
+          <div class="color">
+            <input type="color" id="bg" value="#ffffff">
+            <input type="text" id="bgText" value="#ffffff">
+          </div>
+          <p class="hint">The background color of the QR code</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <h3>Size</h3>
+          <div class="val" id="sizeVal">654 × 654 px</div>
+          <input type="range" id="size" min="128" max="1024" value="654">
+          <div class="row small">
+            <span>Small (128px)</span>
+            <span>Large (1024px)</span>
+          </div>
+          <p class="hint">Adjust the dimensions of your QR code</p>
+        </div>
+        <div class="box">
+          <h3>Error Correction Level</h3>
+          <select id="level">
+            <option value="L">Low (7%)</option>
+            <option value="M" selected>Medium (15%)</option>
+            <option value="Q">Quartile (25%)</option>
+            <option value="H">High (30%)</option>
+          </select>
+          <p class="hint">Higher levels make QR codes more resistant to damage.</p>
+        </div>
+      </div>
+
+      <button class="primary" id="generate">Generate QR Code</button>
+    </section>
+
+    <!-- Right side: preview -->
+    <aside class="card">
+      <div class="row">
+        <h2>QR Code Preview</h2>
+        <button class="soft" id="histBtn">◷ Show History</button>
+      </div>
+      <ul id="history" hidden></ul>
+      <div class="preview">
+        <canvas id="canvas" width="319" height="319"></canvas>
+      </div>
+      <div class="actions">
+        <button class="soft" id="copy">Copy</button>
+        <button class="soft" id="png">PNG</button>
+        <button class="soft" id="svg">SVG</button>
+      </div>
+      <p class="hint center" id="msg">Click any button to download or copy your QR code</p>
+    </aside>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
